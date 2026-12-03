@@ -12,11 +12,15 @@ FFmpeg, GStreamer, VLC and OBS installations are not changed by installing it.
 Applications must link explicitly against `RobotweaxSRT::srt` or use
 `robotweax-srt.pc`; loading both providers into one process is not qualified.
 
-The formula builds [Robotweax SRT 0.3.6](https://github.com/Robotweax/srt/releases/tag/v0.3.6)
-from tagged commit `5bb3e24cd13473438eee4ebd5d03d2dbcc66ee25`.
-The [canonical recipe](https://github.com/Robotweax/srt/blob/b879ec536a0f16dcf9eb77c040cd9de3d74c8069/packaging/homebrew/robotweax-srt.rb)
-and [source manifest](https://github.com/Robotweax/srt/blob/b879ec536a0f16dcf9eb77c040cd9de3d74c8069/packaging/source-0.3.6.json)
+The formula builds [Robotweax SRT 0.3.7](https://github.com/Robotweax/srt/releases/tag/v0.3.7)
+from tagged commit `9b5d629dd3da6e08508aa8f2cbe460c5e1fc1e69`.
+The [canonical recipe](https://github.com/Robotweax/srt/blob/d2b550ae28d961e94b0488504e84bf7ab2d8d3d5/packaging/homebrew/robotweax-srt.rb)
+and [source manifest](https://github.com/Robotweax/srt/blob/d2b550ae28d961e94b0488504e84bf7ab2d8d3d5/packaging/source-0.3.7.json)
 pin the same source archive. The shared-library ABI is 0.3 and the compatible SRT API is 1.5.7.
+
+## Previous 0.3.6 bottle publication
+
+The [0.3.6 bottle for Apple Silicon on macOS 15](https://github.com/Robotweax/homebrew-tap/releases/tag/robotweax-srt-0.3.6) is the baseline for the 0.3.7 upgrade test.
 
 ## Previous 0.3.5 bottle publication
 
