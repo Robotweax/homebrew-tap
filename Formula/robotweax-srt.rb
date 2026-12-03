@@ -6,6 +6,11 @@ class RobotweaxSrt < Formula
   sha256 "2acadb8aa1c2d57d6f0cdbb20923080ca2cbd2f5499d95847b5c2adbc2a6fb61"
   license "MIT"
 
+  bottle do
+    root_url "https://github.com/Robotweax/homebrew-tap/releases/download/robotweax-srt-0.3.7"
+    sha256 cellar: :any, arm64_sequoia: "4c52eab397818399f95dfd7372155e95a92fa4ceb2cefe457693944a682c8999"
+  end
+
   depends_on "cmake" => :build
   depends_on "pkgconf" => :test
   depends_on "openssl@3"
