@@ -12,13 +12,13 @@ trap 'cp "$workdir/new-formula.rb" "$recipe"' EXIT
 test -f "$bottle"
 
 curl --fail --location --retry 3 \
-  https://github.com/Robotweax/srt/archive/9b5d629dd3da6e08508aa8f2cbe460c5e1fc1e69.tar.gz \
+  https://github.com/Robotweax/transport/archive/9b5d629dd3da6e08508aa8f2cbe460c5e1fc1e69.tar.gz \
   -o "$workdir/source.tar.gz"
-printf '%s  %s\n' 2acadb8aa1c2d57d6f0cdbb20923080ca2cbd2f5499d95847b5c2adbc2a6fb61 "$workdir/source.tar.gz" | shasum -a 256 --check
+printf '%s  %s\n' 639a76387da51ddbaacdf8c941a6ea623f7fef23bb7b8c5ebdc8648f870a788c "$workdir/source.tar.gz" | shasum -a 256 --check
 mkdir "$workdir/source"
 tar -xzf "$workdir/source.tar.gz" -C "$workdir/source" --strip-components=1
 curl --fail --location --retry 3 \
-  https://raw.githubusercontent.com/Robotweax/srt/d2b550ae28d961e94b0488504e84bf7ab2d8d3d5/packaging/tests/CMakeLists.txt \
+  https://raw.githubusercontent.com/Robotweax/transport/d2b550ae28d961e94b0488504e84bf7ab2d8d3d5/packaging/tests/CMakeLists.txt \
   -o "$workdir/source/packaging/tests/CMakeLists.txt"
 printf '%s  %s\n' d2030c54ca660022804d25863f38df428e4cf79fcf481a833baad3303e4cc221 "$workdir/source/packaging/tests/CMakeLists.txt" | shasum -a 256 --check
 brew install cmake pkgconf
