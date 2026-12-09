@@ -1,6 +1,6 @@
 # Robotweax Homebrew Tap
 
-Install Robotweax SRT on Apple Silicon macOS:
+Install Robotweax Transport on Apple Silicon macOS:
 
 ```sh
 brew install robotweax/tap/robotweax-srt
@@ -12,11 +12,11 @@ FFmpeg, GStreamer, VLC and OBS installations are not changed by installing it.
 Applications must link explicitly against `RobotweaxSRT::srt` or use
 `robotweax-srt.pc`; loading both providers into one process is not qualified.
 
-The formula builds [Robotweax SRT 0.3.7](https://github.com/Robotweax/srt/releases/tag/v0.3.7)
+The formula builds [Robotweax Transport 0.3.7](https://github.com/Robotweax/transport/releases/tag/v0.3.7)
 from tagged commit `9b5d629dd3da6e08508aa8f2cbe460c5e1fc1e69`.
-The [canonical recipe](https://github.com/Robotweax/srt/blob/d2b550ae28d961e94b0488504e84bf7ab2d8d3d5/packaging/homebrew/robotweax-srt.rb)
-and [source manifest](https://github.com/Robotweax/srt/blob/d2b550ae28d961e94b0488504e84bf7ab2d8d3d5/packaging/source-0.3.7.json)
-pin the same source archive. The shared-library ABI is 0.3 and the compatible SRT API is 1.5.7.
+The [canonical recipe](https://github.com/Robotweax/transport/blob/d2b550ae28d961e94b0488504e84bf7ab2d8d3d5/packaging/homebrew/robotweax-srt.rb)
+and [source manifest](https://github.com/Robotweax/transport/blob/d2b550ae28d961e94b0488504e84bf7ab2d8d3d5/packaging/source-0.3.7.json)
+identify the original source commit. GitHub regenerates the source archive under the new repository name. This formula pins the regenerated archive for that same commit. The shared-library ABI is 0.3 and the compatible SRT API is 1.5.7.
 
 ## Previous 0.3.6 bottle publication
 
@@ -148,3 +148,5 @@ Configure the repository Actions secret `BOTTLE_PUBLICATION_PR_TOKEN` with
 a fine-grained token scoped to this tap and **Pull requests: write**. It is
 used only to open the metadata PR. GitHub's workflow token handles release
 assets, attestations and the metadata branch.
+
+SRT is a registered trademark of Haivision Systems Inc. [SRT Alliance trademark terms](https://srtalliance.org/membership-terms/).
