@@ -1,9 +1,9 @@
 class RobotweaxSrt < Formula
-  desc "Robotweax Secure Reliable Transport"
-  homepage "https://github.com/Robotweax/srt"
-  url "https://github.com/Robotweax/srt/archive/9b5d629dd3da6e08508aa8f2cbe460c5e1fc1e69.tar.gz"
+  desc "Robotweax Transport"
+  homepage "https://github.com/Robotweax/transport"
+  url "https://github.com/Robotweax/transport/archive/9b5d629dd3da6e08508aa8f2cbe460c5e1fc1e69.tar.gz"
   version "0.3.7"
-  sha256 "2acadb8aa1c2d57d6f0cdbb20923080ca2cbd2f5499d95847b5c2adbc2a6fb61"
+  sha256 "639a76387da51ddbaacdf8c941a6ea623f7fef23bb7b8c5ebdc8648f870a788c"
   license "MIT"
 
   bottle do
