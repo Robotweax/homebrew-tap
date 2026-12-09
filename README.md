@@ -1,5 +1,7 @@
 # Robotweax Homebrew Tap
 
+Robotweax Transport independently implements the Secure Reliable Transport (SRT) protocol. Haivision created, open-sourced, and maintains the SRT protocol.
+
 Install Robotweax Transport on Apple Silicon macOS:
 
 ```sh
