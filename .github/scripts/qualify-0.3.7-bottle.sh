@@ -5,11 +5,16 @@ set -euo pipefail
 export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 HOMEBREW_NO_AUTOREMOVE=1
 test "$(uname -m)" = arm64
 workdir="$(mktemp -d "$RUNNER_TEMP/srt-bottle-qualification.XXXXXX")"
-bottle="$PWD/robotweax-srt--0.3.7.arm64_sequoia.bottle.tar.gz"
+# Homebrew numbers rebuilds of a previously published bottle.
+manifest=robotweax-srt--0.3.7.arm64_sequoia.bottle.json
+tag=$(jq -ec '.["robotweax/tap/robotweax-srt"].bottle.tags.arm64_sequoia' "$manifest")
+filename=$(jq -er '.local_filename' <<< "$tag")
+[[ "$filename" =~ ^robotweax-srt--0\.3\.7\.arm64_sequoia\.bottle(\.[0-9]+)?\.tar\.gz$ ]]
+bottle="$PWD/$filename"
+printf '%s  %s\n' "$(jq -er '.sha256' <<< "$tag")" "$bottle" | shasum -a 256 --check
 recipe="$(brew --repository robotweax/tap)/Formula/robotweax-srt.rb"
 cp "$recipe" "$workdir/new-formula.rb"
 trap 'cp "$workdir/new-formula.rb" "$recipe"' EXIT
-test -f "$bottle"
 
 curl --fail --location --retry 3 \
   https://github.com/Robotweax/transport/archive/9b5d629dd3da6e08508aa8f2cbe460c5e1fc1e69.tar.gz \
