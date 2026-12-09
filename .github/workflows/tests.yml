@@ -47,9 +47,16 @@ jobs:
         id: formulae
         if: github.event_name == 'pull_request'
 
-      - name: Qualify 0.3.7 bottle consumers and upgrade
+      - name: Qualify 0.4.0 bottle consumers and upgrade
         if: github.event_name == 'pull_request' && steps.formulae.outputs.testing_formulae != ''
-        run: bash .github/scripts/qualify-0.3.7-bottle.sh
+        run: bash .github/scripts/qualify-0.4.0-bottle.sh
+
+      - name: Verify the published 0.3.7 to 0.4.0 bottle upgrade
+        if: github.event_name == 'push'
+        run: |
+          if grep -Fq 'releases/download/robotweax-srt-0.4.0"' Formula/robotweax-srt.rb; then
+            bash .github/scripts/qualify-0.4.0-bottle.sh --published
+          fi
 
       - name: Upload bottles as artifact
         if: always() && github.event_name == 'pull_request' && steps.formulae.outputs.testing_formulae != ''

@@ -14,11 +14,19 @@ FFmpeg, GStreamer, VLC and OBS installations are not changed by installing it.
 Applications must link explicitly against `RobotweaxSRT::srt` or use
 `robotweax-srt.pc`; loading both providers into one process is not qualified.
 
-The formula builds [Robotweax Transport 0.3.7](https://github.com/Robotweax/transport/releases/tag/v0.3.7)
-from tagged commit `9b5d629dd3da6e08508aa8f2cbe460c5e1fc1e69`.
-The [canonical recipe](https://github.com/Robotweax/transport/blob/d2b550ae28d961e94b0488504e84bf7ab2d8d3d5/packaging/homebrew/robotweax-srt.rb)
-and [source manifest](https://github.com/Robotweax/transport/blob/d2b550ae28d961e94b0488504e84bf7ab2d8d3d5/packaging/source-0.3.7.json)
-identify the original source commit. GitHub regenerates the source archive under the new repository name. This formula pins the regenerated archive for that same commit. The shared-library ABI is 0.3 and the compatible SRT API is 1.5.7.
+To upgrade an existing 0.3.7 installation, run:
+
+```sh
+brew update
+brew upgrade robotweax/tap/robotweax-srt
+brew list --versions robotweax-srt
+```
+
+Rebuild applications and dependencies against shared-library ABI **0.4**. The compatible SRT API remains **1.5.7**. See the [0.4.0 migration notes](https://github.com/Robotweax/transport/blob/v0.4.0/docs/release-notes-0.4.0.md).
+
+The formula builds [Robotweax Transport 0.4.0](https://github.com/Robotweax/transport/releases/tag/v0.4.0) from tagged commit `31c0293bb99a0a25e6ff5ee3a71ed259913b56ab`. The [canonical recipe](https://github.com/Robotweax/transport/blob/c943704ec0ab9f24c28e74674646901ab9b6bd20/packaging/homebrew/robotweax-srt.rb) and [source manifest](https://github.com/Robotweax/transport/blob/c943704ec0ab9f24c28e74674646901ab9b6bd20/packaging/source-0.4.0.json) pin the same archive.
+
+The [published 0.3.7 bottle](https://github.com/Robotweax/homebrew-tap/releases/tag/robotweax-srt-0.3.7) is the baseline for the 0.4.0 upgrade test.
 
 ## Previous 0.3.6 bottle publication
 
@@ -122,7 +130,7 @@ qualification.
 
 - [ ] Update the version-specific upgrade test for the next release. It should
   install the currently published bottle, build a C consumer, then upgrade
-  and run that same executable. Keep the release PR ready for review and
+  and run the consumer against the new library. Rebuild it when the ABI changes. Keep the release PR ready for review and
   confirm its `macos-15` job passed
   `Qualify X.Y.Z bottle consumers and upgrade` and retained the
   `bottles_macos-15` artifact.
