@@ -1,15 +1,10 @@
 class RobotweaxSrt < Formula
   desc "Robotweax Transport"
   homepage "https://github.com/Robotweax/transport"
-  url "https://github.com/Robotweax/transport/archive/31c0293bb99a0a25e6ff5ee3a71ed259913b56ab.tar.gz"
-  version "0.4.0"
-  sha256 "14484437eaf33be8abe077ad0aeff12bdb80c6f0bd0376472b4731ee35ee7b46"
+  url "https://github.com/Robotweax/transport/archive/19bfd88947279626664122adbc4671884231cd4b.tar.gz"
+  version "0.5.1"
+  sha256 "8d115cb39a068805ce68386b714742d24b61df75ef4a0fc48249b4703ec2cd18"
   license "MIT"
-
-  bottle do
-    root_url "https://github.com/Robotweax/homebrew-tap/releases/download/robotweax-srt-0.4.0"
-    sha256 cellar: :any, arm64_sequoia: "b3ed06af4f66796d9daac7f7f0e8a8af7bc0f30349ccf0bff789bdb0ef97d4f0"
-  end
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :test
@@ -25,8 +20,7 @@ class RobotweaxSrt < Formula
            "-DROBOTWEAX_SRT_BUILD_TOOLS=OFF",
            "-DROBOTWEAX_SRT_BUILD_EXAMPLES=OFF",
            "-DROBOTWEAX_SRT_WARNINGS_AS_ERRORS=OFF",
-           "-DROBOTWEAX_SRT_CRYPTO_BACKEND=openssl",
-           "-DENABLE_AEAD_API_PREVIEW=OFF"
+           "-DROBOTWEAX_SRT_CRYPTO_BACKEND=openssl"
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
   end
