@@ -14,7 +14,7 @@ FFmpeg, GStreamer, VLC and OBS installations are not changed by installing it.
 Applications must link explicitly against `RobotweaxSRT::srt` or use
 `robotweax-srt.pc`; loading both providers into one process is not qualified.
 
-To upgrade an existing 0.3.7 installation, run:
+To upgrade an existing 0.4.0 installation, run:
 
 ```sh
 brew update
@@ -22,11 +22,15 @@ brew upgrade robotweax/tap/robotweax-srt
 brew list --versions robotweax-srt
 ```
 
-Rebuild applications and dependencies against shared-library ABI **0.4**. The compatible SRT API remains **1.5.7**. See the [0.4.0 migration notes](https://github.com/Robotweax/transport/blob/v0.4.0/docs/release-notes-0.4.0.md).
+Rebuild applications and dependencies against shared-library ABI **0.5**. The compatible SRT API remains **1.5.7**. See the [0.5.1 release notes](https://github.com/Robotweax/transport/blob/v0.5.1/docs/release-notes-0.5.1.md).
 
-The formula builds [Robotweax Transport 0.4.0](https://github.com/Robotweax/transport/releases/tag/v0.4.0) from tagged commit `31c0293bb99a0a25e6ff5ee3a71ed259913b56ab`. The [canonical recipe](https://github.com/Robotweax/transport/blob/c943704ec0ab9f24c28e74674646901ab9b6bd20/packaging/homebrew/robotweax-srt.rb) and [source manifest](https://github.com/Robotweax/transport/blob/c943704ec0ab9f24c28e74674646901ab9b6bd20/packaging/source-0.4.0.json) pin the same archive.
+The formula builds [Robotweax Transport 0.5.1](https://github.com/Robotweax/transport/releases/tag/v0.5.1) from tagged commit `19bfd88947279626664122adbc4671884231cd4b`. The [canonical recipe](https://github.com/Robotweax/transport/blob/01ae5d3337f8c308738ddb2b8a3218fba4e85976/packaging/homebrew/robotweax-srt.rb) and [source manifest](https://github.com/Robotweax/transport/blob/01ae5d3337f8c308738ddb2b8a3218fba4e85976/packaging/source-0.5.1.json) pin the same archive.
 
-The [published 0.3.7 bottle](https://github.com/Robotweax/homebrew-tap/releases/tag/robotweax-srt-0.3.7) is the baseline for the 0.4.0 upgrade test.
+The [published 0.4.0 bottle](https://github.com/Robotweax/homebrew-tap/releases/tag/robotweax-srt-0.4.0) is the baseline for the 0.5.1 upgrade test.
+
+## Previous 0.4.0 bottle publication
+
+The [0.4.0 bottle for Apple Silicon on macOS 15](https://github.com/Robotweax/homebrew-tap/releases/tag/robotweax-srt-0.4.0) is the baseline for the 0.5.1 upgrade test.
 
 ## Previous 0.3.6 bottle publication
 
