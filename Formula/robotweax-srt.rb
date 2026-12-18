@@ -1,14 +1,14 @@
 class RobotweaxSrt < Formula
   desc "Robotweax Transport"
   homepage "https://github.com/Robotweax/transport"
-  url "https://github.com/Robotweax/transport/archive/19bfd88947279626664122adbc4671884231cd4b.tar.gz"
-  version "0.5.1"
-  sha256 "8d115cb39a068805ce68386b714742d24b61df75ef4a0fc48249b4703ec2cd18"
+  url "https://github.com/Robotweax/transport/archive/0b8b60e12790be13a0065166e0e1c3eb26e15a38.tar.gz"
+  version "0.5.2"
+  sha256 "0e10a8bf479ef1c7b9ea64491f61262035f89cab01ba127783ed42dca61d49f1"
   license "MIT"
 
   bottle do
-    root_url "https://github.com/Robotweax/homebrew-tap/releases/download/robotweax-srt-0.5.1"
-    sha256 cellar: :any, arm64_sequoia: "3fb8a45c02672fcb729f8d01e0011192caa63c129eda4750c65c8acb7a0e358f"
+    root_url "https://github.com/Robotweax/homebrew-tap/releases/download/robotweax-srt-0.5.2"
+    sha256 cellar: :any, arm64_sequoia: "23e951ab20388bf0f1263469579ee0bdb8fd031a55d0d4fd157e9f94030ec0a5"
   end
 
   depends_on "cmake" => :build
