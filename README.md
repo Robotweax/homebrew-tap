@@ -14,7 +14,7 @@ FFmpeg, GStreamer, VLC and OBS installations are not changed by installing it.
 Applications must link explicitly against `RobotweaxSRT::srt` or use
 `robotweax-srt.pc`; loading both providers into one process is not qualified.
 
-To upgrade an existing 0.5.1 installation, run:
+To upgrade an existing 0.5.2 installation, run:
 
 ```sh
 brew update
@@ -22,11 +22,15 @@ brew upgrade robotweax/tap/robotweax-srt
 brew list --versions robotweax-srt
 ```
 
-Shared-library ABI **0.5** and compatible SRT API **1.5.7** are preserved across `0.5.0`, `0.5.1`, and `0.5.2`; applications linked against `0.5.0` or `0.5.1` do not need to rebuild. Applications upgrading from `0.4.0` or earlier must rebuild against ABI **0.5**. See the [0.5.2 release notes](https://github.com/Robotweax/transport/blob/v0.5.2/docs/release-notes-0.5.2.md).
+Robotweax Transport **1.0.1** starts shared-library ABI line **1** (`librobotweax-srt.1.dylib`) with Post-Quantum Cryptography (PQC) enabled (`-DROBOTWEAX_SRT_ENABLE_PQC=ON`, requiring OpenSSL 3.5+ from `openssl@3`). Applications upgrading from `0.5.2` or earlier must rebuild against ABI **1**; the compatible SRT API remains **1.5.7**. See the [1.0.1 release notes](https://github.com/Robotweax/transport/blob/v1.0.1/docs/release-notes-1.0.1.md).
 
-The formula builds [Robotweax Transport 0.5.2](https://github.com/Robotweax/transport/releases/tag/v0.5.2) from tagged commit `0b8b60e12790be13a0065166e0e1c3eb26e15a38`. The [canonical recipe](https://github.com/Robotweax/transport/blob/df626fefce6d6666d615b424b502fc0d882c9777/packaging/homebrew/robotweax-srt.rb) and [source manifest](https://github.com/Robotweax/transport/blob/df626fefce6d6666d615b424b502fc0d882c9777/packaging/source-0.5.2.json) pin the same archive.
+The formula builds [Robotweax Transport 1.0.1](https://github.com/Robotweax/transport/releases/tag/v1.0.1) from tagged commit `87144bd010f2f678ea4d9b5254e816c0e9e7f133`. The [canonical recipe](https://github.com/Robotweax/transport/blob/203fe015bdcf308af1ce00cf3ac80c299bde5f1c/packaging/homebrew/robotweax-srt.rb) and [source manifest](https://github.com/Robotweax/transport/blob/203fe015bdcf308af1ce00cf3ac80c299bde5f1c/packaging/source-1.0.1.json) pin the same archive.
 
-The [published 0.5.1 bottle](https://github.com/Robotweax/homebrew-tap/releases/tag/robotweax-srt-0.5.1) is the baseline for the 0.5.2 upgrade test.
+The [published 0.5.2 bottle](https://github.com/Robotweax/homebrew-tap/releases/tag/robotweax-srt-0.5.2) is the baseline for the 1.0.1 upgrade test.
+
+## Previous 0.5.2 bottle publication
+
+The [0.5.2 bottle for Apple Silicon on macOS 15](https://github.com/Robotweax/homebrew-tap/releases/tag/robotweax-srt-0.5.2) is the baseline for the 1.0.1 upgrade test.
 
 ## Previous 0.5.1 bottle publication
 

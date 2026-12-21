@@ -1,15 +1,10 @@
 class RobotweaxSrt < Formula
   desc "Robotweax Transport"
   homepage "https://github.com/Robotweax/transport"
-  url "https://github.com/Robotweax/transport/archive/0b8b60e12790be13a0065166e0e1c3eb26e15a38.tar.gz"
-  version "0.5.2"
-  sha256 "0e10a8bf479ef1c7b9ea64491f61262035f89cab01ba127783ed42dca61d49f1"
+  url "https://github.com/Robotweax/transport/archive/87144bd010f2f678ea4d9b5254e816c0e9e7f133.tar.gz"
+  version "1.0.1"
+  sha256 "bd628a2ef245bdbf0c61d692040be05f2acab93048220afb7fa471f2bb6bbb4d"
   license "MIT"
-
-  bottle do
-    root_url "https://github.com/Robotweax/homebrew-tap/releases/download/robotweax-srt-0.5.2"
-    sha256 cellar: :any, arm64_sequoia: "23e951ab20388bf0f1263469579ee0bdb8fd031a55d0d4fd157e9f94030ec0a5"
-  end
 
   depends_on "cmake" => :build
   depends_on "pkgconf" => :test
@@ -25,7 +20,8 @@ class RobotweaxSrt < Formula
            "-DROBOTWEAX_SRT_BUILD_TOOLS=OFF",
            "-DROBOTWEAX_SRT_BUILD_EXAMPLES=OFF",
            "-DROBOTWEAX_SRT_WARNINGS_AS_ERRORS=OFF",
-           "-DROBOTWEAX_SRT_CRYPTO_BACKEND=openssl"
+           "-DROBOTWEAX_SRT_CRYPTO_BACKEND=openssl",
+           "-DROBOTWEAX_SRT_ENABLE_PQC=ON"
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
   end
